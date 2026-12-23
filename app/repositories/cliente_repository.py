@@ -22,3 +22,25 @@ def buscar_por_id(db: Session, cliente_id: int) -> Cliente | None:
     return db.get(Cliente, cliente_id)
 
 
+def buscar_por_telefone(db: Session, cliente_telefone: str) -> Cliente | None:
+    consulta = select(Cliente).where(Cliente.telefone == cliente_telefone)
+    resultado = db.scalar(consulta)
+    return resultado
+
+
+def buscar_por_cpf(db: Session, cliente_cpf: str) -> Cliente | None:
+    consulta = select(Cliente).where(Cliente.cpf == cliente_cpf)
+    resultado = db.scalar(consulta)
+    return resultado
+
+
+def buscar_por_cnpj(db: Session, cliente_cnpj: str) -> Cliente | None:
+    consulta = select(Cliente).where(Cliente.cnpj == cliente_cnpj)
+    resultado = db.scalar(consulta)
+    return resultado
+
+
+def buscar_por_email(db: Session, cliente_email: str) -> Cliente | None:
+    consulta = select(Cliente).where(Cliente.email == cliente_email)
+    resultado = db.scalar(consulta)
+    return resultado
